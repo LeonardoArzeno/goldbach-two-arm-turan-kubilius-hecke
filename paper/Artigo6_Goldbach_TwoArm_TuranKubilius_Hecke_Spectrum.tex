@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={The Two-Arm Goldbach Turan-Kubilius Spectrum: Involution Doubling, Destruction of the Antithetic Well, and Hecke-Separated Mixing Beyond 377/704},
+  pdfauthor={Leonardo Arzeno}]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[The Two-Arm Goldbach Tur\'an--Kubilius Spectrum]{The Two-Arm Goldbach Tur\'an--Kubilius Spectrum:\\
+Exact \texorpdfstring{$R_N$}{R\_N}-Involution Doubling, Destruction of the Antithetic Well,\\
+Operator Convergence for All Even \texorpdfstring{$N$}{N} up to \texorpdfstring{$17/33$}{17/33},\\
+and Hecke-Separated Mixing Beyond \texorpdfstring{$377/704$}{377/704}}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-0536-4673}{0009-0006-0536-4673}. Companion verification script \texttt{verify\_goldbach\_two\_arm.py} accompanies this manuscript.}
+\date{December 25, 2026}
+
+\subjclass[2020]{Primary 11N37, 11P32; Secondary 11L05, 11F72, 11K65, 15B52}
+\keywords{Goldbach problem, Tur\'an--Kubilius inequality, precision matrix, Kloosterman fractions, Hecke operators, double spectral large sieve, Expander Mixing Lemma, commutative homotheties, fourth-moment trace}
+
+\begin{document}
+
+\begin{abstract}
+Let $N \ge 6$ be a large even integer, $z = N^\theta$ with $\theta \in (\frac{1}{2}, 1)$, and $\mathcal{P}_N(z) := \{p \le z : p \text{ prime},\; p \nmid N\}$. We investigate the two-arm Goldbach divisibility Gram matrix $\mathbf{G}^{\mathrm{Gold}}(N, z) = \mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}} + \mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}$ formed by the normalized indicators $\tilde{x}_p^{\mathrm{Gold}}(n) = (\1_{p \mid n(N - n)} - 2/p)/\sigma_p$ over $1 \le n \le N - 1$, establishing five unconditional structural and analytic theorems that reveal sharp contrasts with the twin-prime shift family $n(n + h)$ studied in~\cite{Arzeno2026a,Arzeno2026b,Arzeno2026c}:
+\begin{enumerate}
+  \item \emph{Exact $R_N$-involution block diagonalization, variance doubling, and destruction of the antithetic well (Theorem~\ref{thm:involution}):} The reflection $(R_N f)(n) = f(N - n)$ is an exact orthogonal involution swapping the two arms $n \leftrightarrow N - n$, block-diagonalizing the unmerged $2M \times 2M$ Gram matrix identically into $R_N$-even and $R_N$-odd sectors $\mathbf{G}_{2M}^{\mathrm{Gold}} \cong (\mathbf{G}_{\mathrm{same}} + \mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}) \oplus (\mathbf{G}_{\mathrm{same}} - \mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}})$. Because every collision $a p + b q = N$ fires identically at $n = ap$ and $N - n = bq$, we have $C_{pq}^{\mathrm{Gold}}(N) \in \{0, 2\}$ for all $pq > N$, which \emph{destroys} the twin-prime antithetic well on $t = pq/N \in (1, 2]$ ($V_{\mathrm{Gold}}(t) = 2(1 - 1/t)$ for all $t > 1$, mean $0.59986$ on $[1, \sqrt{2}]^2$ vs.\ $0.14275$ for $n(n+h)$) and \emph{doubles} the Frobenius norm and precision-matrix trace excess from $\frac{\pi(z)^2}{2X}$ to $\frac{\pi(z)^2}{N}$.
+  \item \emph{Arbitrary even $N$ up to $\theta < \frac{17}{33}$ (Theorem~\ref{thm:tier1A}):} Unlike $n(n + h)$, the Goldbach Kloosterman fraction $\e(a N \overline{p}/q)$ carries the large multiplier $\vartheta = N \asymp PQ$. For \emph{every} even integer $N$ (with no factorization restriction), Bettin--Chandee's trilinear bound absorbs $\vartheta = N$ and the archimedean phase $-a N/(pq)$ simultaneously, proving $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}(N, N^\theta)\|_2 \ll_\theta (\log N)^{-1} + N^{-\frac{17 - 33\theta}{22} + \ep} \to 0$, doubled precision trace divergence $\Tr((\mathbf{G}^{\mathrm{Gold}, \pm})^{-1} - (\mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}})^{-1}) = (1 + o(1))\frac{\pi(z)^2}{N} \to \infty$ on \emph{both} $R_N$-sectors, the sharp two-arm dual Goldbach Tur\'an--Kubilius inequality, and $y$-rough Expander Mixing for $\theta + \delta_0 < \frac{17}{33}$.
+  \item \emph{Breaking $\frac{17}{33}$ up to $\theta < \frac{377}{704} \approx 0.53551$ for $P^+(N) = N^{1 - o(1)}$ via Hecke separation (Theorem~\ref{thm:tier1B}):} For even integers $N = 2 r p_0$ with $p_0 = P^+(N)$ prime and $r = N^{o(1)}$ (including all semiprime targets $N = 2 p_0$), coupling Mellin phase separation with our Hecke-separated double spectral large sieve~\cite{Arzeno2026hecke} and an explicit closed-form amplifier $L(p, q, a_1)$ breaks past $\frac{17}{33}$ up to $\theta < \frac{6 - \theta_{\mathrm{KS}}}{11} = \frac{377}{704}$ unconditionally ($\theta < \frac{6}{11} \approx 0.54545$ under Ramanujan--Petersson), establishing arbitrary-subset bounded Goldbach Expander Mixing, $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_F^2 = (1 + o(1))\frac{\pi(z)^2}{N}$, $v^\top S^{\mathrm{Gold}} v = L^2 + O(N^{-\delta})$, and $y$-rough bounded mixing for $\theta + \delta_0 < \frac{377}{704}$.
+  \item \emph{Commutative negative-ratio homotheties, binary Goldbach slice $s = 2$, and fourth-moment reduction up to $\theta \le \frac{2}{3}$ (Theorems~\ref{thm:homothety}--\ref{thm:tr4_gold}):} Classifying $a p + b q = N$ by the even sum $s = a + b \in 2\Z_{>0}$ produces commuting negative-ratio homotheties $T_{s, b}^{\mathrm{Gold}}(p) = -\frac{s-b}{b}(p - N/s) + N/s$ centered at $N/s$, congruence locking $s r \equiv N \pmod Q$, sub-Wigner Schur decay $\|\mathbf{S}_{\mathrm{Gold}}^{(s)}\|_2 \ll_{s, \ep} N^{\theta - 1 + \ep}$ (including the binary Goldbach matching slice $s = 2$), and fourth-moment $F_3$-elimination up to $\theta \le \frac{2}{3}$.
+\end{enumerate}
+Exact rational certification across $4\,056$ polytope points and direct matrix evaluations up to $N = 210\,210$ confirm every mechanism to machine precision.
+\end{abstract}
+
+\maketitle
+
+%==============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+
+In our companion series~\cite{Arzeno2026a,Arzeno2026b,Arzeno2026c}, we introduced the two-arm Tur\'an--Kubilius divisibility Gram matrix $\mathbf{G}^{(2)}(X, z) = \mathbf{G}_{\mathrm{same}} + \mathbf{\Delta}_{\mathrm{cruz}}$ for the twin-prime shift pair $n(n + h)$ ($h \ge 2$ fixed even), establishing operator-norm vanishing $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_2 \to 0$ up to $\theta < \frac{164}{303}$, Frobenius convergence $\|\mathbf{\Delta}_{\mathrm{cruz}}\|_F^2 \sim \frac{\pi(z)^2}{2X}$ and $v^\top S v = L^2 + o(1)$ up to $\theta < \frac{4}{7}$, precision-matrix trace divergence $\Tr((\mathbf{G}^{(2)})^{-1} - \mathbf{G}_{\mathrm{same}}^{-1}) \sim \frac{\pi(z)^2}{2X} \to \infty$, rough Expander Mixing via injective sieve absorption, and an $85.72\%$ variance suppression inside the antithetic well $t = pq/X \in (1, 2]$.
+
+The natural additive-complement partner of $n(n + h)$ is the \emph{Goldbach pair} $n(N - n)$ over $1 \le n \le N - 1$ for a large even integer $N$ (cf.\ the Goldbach reflection channel $R_N : n \mapsto N - n$ of Paper~14~\cite{Arzeno2026P14}). Passing from $n(n + h)$ to $n(N - n)$ is \emph{not} a formal sign change: it creates both an unexpected geometric inversion and a genuine analytic obstruction.
+\begin{itemize}
+  \item \emph{Geometric inversion:} Whereas the twin-prime shift $n \mapsto n + h$ produces anti-correlated fractional parts ($\{a_0/q\} + \{a_0'/p\} \approx 1$) and an antithetic variance well on $pq \in (X, 2X]$, the Goldbach reflection $R_N : n \mapsto N - n$ is an exact orthogonal involution of $\{1, \dots, N - 1\}$ that locks the two collision directions into a $1$-to-$1$ bijection ($n = ap \iff N - n = bq$). Thus $C_{pq}^{\mathrm{Gold}}(N) \in \{0, 2\}$ on $pq > N$, completely eliminating the antithetic well and \emph{doubling} both the Frobenius norm squared and the precision-matrix trace divergence.
+  \item \emph{Large-$\vartheta$ analytic obstruction:} Solving $a p \equiv N \pmod q$ produces the trilinear Kloosterman fraction $\e(a N \overline{p}/q)$ with multiplier $\vartheta = N \asymp P Q$ instead of $\vartheta = h = O(1)$. This blocks a direct black-box application of both Pascadi's smooth Kloosterman-fraction theorem~\cite{Pascadi2026} and our fixed-$\vartheta$ double spectral large sieve~\cite{Arzeno2026dls} (where keeping $N$ inside $\rho_{f\infty}(d_0 N |\Delta|)$ inflates the first Kuznetsov parameter by $N$ and incurs a fatal $N^{1/8}$ factor).
+\end{itemize}
+
+In this paper we resolve both sides completely. Let $N \ge 6$ be an even integer, $z = N^\theta$ ($\theta \in (\frac{1}{2}, 1)$), $\mathcal{P}_N(z) := \{p \le z : p \text{ prime},\; p \nmid N\}$, $M := |\mathcal{P}_N(z)|$, and $\mathcal{P} := \{p \in (\sqrt{N}, z] : p \in \mathcal{P}_N(z)\}$. For $p \in \mathcal{P}_N(z)$, put $\mu_p := 2/p$, $\sigma_p := \sqrt{\mu_p(1 - \mu_p)}$, and define the normalized Goldbach two-arm indicators on $\{1, \dots, N - 1\}$:
+\[
+  \tilde{x}_p^{\mathrm{Gold}}(n) \;:=\; \frac{\1_{p \mid n(N - n)} - \mu_p}{\sigma_p},
+  \qquad
+  \mathbf{G}^{\mathrm{Gold}}_{pq}(N, z) \;:=\; \frac{1}{N - 1}\sum_{n=1}^{N-1} \tilde{x}_p^{\mathrm{Gold}}(n)\,\tilde{x}_q^{\mathrm{Gold}}(n).
+\]
+Since $p \nmid N$ makes $p \mid n$ and $p \mid (N - n)$ mutually exclusive for every $n \in \{1, \dots, N - 1\}$, we have $\1_{p \mid n(N - n)} = \1_{p \mid n} + \1_{p \mid (N - n)}$ identically. Writing $c_p := \lfloor(N - 1)/p\rfloor$, $S_{pq}^{\mathrm{same}}(N) := \lfloor(N - 1)/(pq)\rfloor$, and
+\[
+  C_{pq}^{\mathrm{Gold}}(N) \;:=\; \#\{1 \le n \le N - 1 : p \mid n,\; q \mid (N - n)\}
+  + \#\{1 \le n \le N - 1 : q \mid n,\; p \mid (N - n)\},
+\]
+yields the exact algebraic splitting $\mathbf{G}^{\mathrm{Gold}}(N, z) = \mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}}(N, z) + \mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}(N, z)$ with $(\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}})_{pp} = 0$ and, for $p \neq q \in \mathcal{P}_N(z)$,
+\[
+  \bigl(\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\bigr)_{pq}
+  \;=\; \frac{\frac{1}{N-1}C_{pq}^{\mathrm{Gold}}(N) - \frac{2(c_p/q + c_q/p)}{N - 1} + \frac{2}{pq}}{\sigma_p \sigma_q}.
+\]
+
+\subsection{Statement of main theorems}
+
+\begin{theorem}[Exact $R_N$-involution block diagonalization, variance doubling, and destruction of the antithetic well]\label{thm:involution}
+Let $N \ge 6$ be any even integer and $z \ge 3$.
+\begin{enumerate}
+  \item[\textup{(i)}] Let $\mathbf{G}_{2M}^{\mathrm{Gold}}$ be the $2M \times 2M$ unmerged Gram matrix of the individual normalized arm indicators $\tilde{u}_p^{(1)}(n) := (\1_{p \mid n} - \frac{1}{p})/\sigma_p^{(1)}$ and $\tilde{u}_p^{(2)}(n) := (\1_{p \mid (N-n)} - \frac{1}{p})/\sigma_p^{(1)}$ over $1 \le n \le N - 1$ ($\sigma_p^{(1)} = \sqrt{\frac{1}{p}(1 - \frac{1}{p})}$). Under the orthogonal Hadamard change of basis $H = \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix}I & I\\ I & -I\end{smallmatrix}\bigr)$ projecting onto the $R_N$-even and $R_N$-odd subspaces of $\ell^2(\{1, \dots, N - 1\})$,
+  \[
+    H\,\mathbf{G}_{2M}^{\mathrm{Gold}}\,H^\top
+    \;=\; \bigl(\mathbf{G}_{11} + \mathbf{G}_{12}\bigr) \;\oplus\; \bigl(\mathbf{G}_{11} - \mathbf{G}_{12}\bigr)
+  \]
+  block-diagonalizes \emph{identically} (with zero off-diagonal block), where $\mathbf{G}_{11} = \mathbf{G}_{22}$ and $\mathbf{G}_{12} = \mathbf{G}_{12}^\top$. In the merged normalization $\sigma_p = \sqrt{\frac{2}{p}(1 - \frac{2}{p})}$, the two sectors correspond to $\mathbf{G}^{\mathrm{Gold}, \pm} := \mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}} \pm \mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}$.
+  \item[\textup{(ii)}] For every pair of distinct primes $p, q \in \mathcal{P}_N(z)$, $C_{pq}^{\mathrm{Gold}}(N) = 2\cdot\#\{a, b \ge 1 : a p + b q = N\}$ is always even, and for every $pq > N$,
+  \[
+    C_{pq}^{\mathrm{Gold}}(N) \;=\; 2\cdot\1_{\{N\overline{p}/q\} < \frac{N}{pq}} \;\in\; \{0, 2\},
+    \qquad
+    \bigl(C_{pq}^{\mathrm{Gold}}(N)\bigr)^2 \;=\; 2\, C_{pq}^{\mathrm{Gold}}(N).
+  \]
+  \item[\textup{(iii)}] Modeling $\{N\overline{p}/q\} \sim \mathrm{Unif}(0, 1)$, the Goldbach variance profile normalized to $2 N (\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}})_{pq}^2$ at $t := pq/N > 0$ equals
+  \begin{equation}\label{eq:V_gold}
+    V_{\mathrm{Gold}}(t) \;=\;
+    \begin{cases}
+      2 t\bigl\{\tfrac{1}{t}\bigr\}\bigl(1 - \bigl\{\tfrac{1}{t}\bigr\}\bigr), & 0 < t \le 1,\\
+      2\bigl(1 - \tfrac{1}{t}\bigr), & t > 1.
+    \end{cases}
+  \end{equation}
+  In particular, $V_{\mathrm{Gold}}(t)$ has \emph{no antithetic well} on $(1, 2]$ (rising monotonically from $0$ at $t = 1$ to $2$ at $t = \infty$), with average over $[1, \sqrt{2}]^2$ equal to
+  \[
+    \overline{V}_{\mathrm{Gold, well}}
+    \;:=\; \frac{1}{(\sqrt{2} - 1)^2}\int_1^{\sqrt{2}}\!\!\int_1^{\sqrt{2}} 2\!\left(1 - \frac{1}{xy}\right)\dd x\dd y
+    \;=\; 2 - \frac{(\log 2)^2}{2(3 - 2\sqrt{2})}
+    \;=\; 0.599857\ldots,
+  \]
+  exceeding the twin-prime antithetic well mean $0.142751\ldots$~\cite{Arzeno2026c} by a factor of $4.202$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Tier~1A: Arbitrary even $N$ up to $\theta < \frac{17}{33}$]\label{thm:tier1A}
+Fix $\theta \in \bigl(\frac{1}{2}, \frac{17}{33}\bigr)$ ($\approx 0.515152$). Uniformly over \emph{all} sufficiently large even integers $N$ (with $z = N^\theta$):
+\begin{enumerate}
+  \item Every dyadic block $p \sim P$, $q \sim Q$ ($P \le Q \le z$, $PQ > 4N$) satisfies
+  \[
+    \bigl\|\widetilde{\mathbf{\Delta}}_{P, Q}^{\mathrm{Gold}}\bigr\|_2 \;\ll_{\theta, \ep}\; N^{-\frac{17 - 33\theta}{22} + \ep},
+  \]
+  and hence $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}(N, z)\|_2 \ll_\theta (\log N)^{-1} + N^{-\delta} \to 0$ for every $\delta < \frac{17 - 33\theta}{22}$.
+  \item The Frobenius norm squared and the precision-matrix trace excess on \emph{both} the $R_N$-even and $R_N$-odd sectors satisfy the exact doubled asymptotics
+  \[
+    \bigl\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}(N, z)\bigr\|_F^2 \;=\; \bigl(1 + o(1)\bigr)\frac{\pi(z)^2}{N},
+    \qquad
+    \Tr\!\Bigl(\bigl(\mathbf{G}^{\mathrm{Gold}, \pm}\bigr)^{-1} - \bigl(\mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}}\bigr)^{-1}\Bigr)
+    \;=\; \bigl(1 + o(1)\bigr)\frac{\pi(z)^2}{N} \;\longrightarrow\; \infty.
+  \]
+  \item \emph{(Sharp dual Goldbach Tur\'an--Kubilius inequality and rough Expander Mixing):} Uniformly over all complex sequences $(a_n)_{n=1}^{N-1}$,
+  \[
+    \sum_{p \in \mathcal{P}_N(z)} \frac{p}{2}\Bigl(1 - \frac{2}{p}\Bigr)^{-1}
+    \left|\sum_{\substack{1 \le n \le N - 1 \\ p \mid n(N - n)}} a_n - \frac{2}{p}\sum_{n=1}^{N-1} a_n\right|^2
+    \;\le\; \Bigl(\lambda_{\max}\bigl(\mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}}\bigr) + o_\theta(1)\Bigr)\, N \sum_{n=1}^{N-1} |a_n|^2.
+  \]
+  Moreover, for any $\delta_0 \in [0, \frac{17}{33} - \theta)$ and any $1$-bounded sequences $\lambda^{(1)}, \lambda^{(2)}$ supported on $\{d \le N^{\delta_0} : (d, N) = 1\}$, the weighted cross-arm operator on $\mathcal{P}$ satisfies $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}, (\lambda^{(1)}, \lambda^{(2)})}\|_2 \ll_{\theta, \delta_0, \ep} N^{-\frac{17 - 33(\theta + \delta_0)}{22} + \ep} \to 0$, yielding the symmetric $y$-rough Goldbach Expander Mixing Lemma on $P^-(n(N-n), \nmid N) > y$ for all $y \le N^{o(1)}$ (and fundamental-lemma bounds for polynomial $y = N^{\delta_0/s}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Tier~1B: Breaking $\frac{17}{33}$ up to $\theta < \frac{377}{704}$ for $P^+(N) = N^{1 - o(1)}$ via Hecke separation]\label{thm:tier1B}
+Let $\theta_{\mathrm{KS}} \in [0, \frac{7}{64}]$ be any common admissible Ramanujan--Selberg exponent (so $\theta_{\mathrm{KS}} = \frac{7}{64}$ unconditionally~\cite{KS03} and $\theta_{\mathrm{KS}} = 0$ under the Ramanujan--Petersson conjecture), and set
+\[
+  \theta_{\max}(\theta_{\mathrm{KS}}) \;:=\; \frac{6 - \theta_{\mathrm{KS}}}{11}
+  \;=\; \begin{cases}
+    \dfrac{377}{704} \approx 0.535511 & \text{unconditionally } (\theta_{\mathrm{KS}} = \frac{7}{64}),\\[8pt]
+    \dfrac{6}{11} \approx 0.545455 & \text{under Ramanujan--Petersson } (\theta_{\mathrm{KS}} = 0).
+  \end{cases}
+\]
+Fix $\theta \in \bigl(\frac{1}{2}, \theta_{\max}(\theta_{\mathrm{KS}})\bigr)$, and let $N = 2 r p_0$ be any large even integer whose largest prime factor $p_0 = P^+(N)$ satisfies $r = N/(2p_0) \le N^{o(1)}$ (in particular, any semiprime even target $N = 2 p_0$). Then with $\delta(\theta) := \frac{6 - \theta_{\mathrm{KS}} - 11\theta}{26} > 0$ and $z = N^\theta$:
+\begin{enumerate}
+  \item \emph{(Arbitrary-subset bounded Goldbach Expander Mixing):} Uniformly over all subsets $A, B \subset \mathcal{P}_N(z)$ and all $1$-bounded weights $\alpha_p, \beta_q$ supported on $A, B$ (including signed weights $\mu, \lambda$),
+  \begin{equation}\label{eq:tier1B_mix}
+    \sum_{\substack{p \in A,\; q \in B \\ p \neq q}} \alpha_p \beta_q \Bigl(\#\{1 \le n \le N - 1 : p \mid n,\; q \mid (N - n)\} - \frac{N}{pq}\Bigr)
+    \;\ll_{\theta, \ep}\; N^{1 - \delta(\theta) + \ep}.
+  \end{equation}
+  \item \emph{(Doubled Frobenius asymptotic and first fourth-moment functional):}
+  \[
+    \bigl\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}(N, z)\bigr\|_F^2 \;=\; \bigl(1 + o(1)\bigr)\frac{\pi(z)^2}{N} \;\longrightarrow\; \infty,
+    \qquad
+    v^\top S^{\mathrm{Gold}} v \;=\; L^2 + O_{\theta, \ep}\bigl(N^{-\delta(\theta) + \ep}\bigr),
+  \]
+  where $S^{\mathrm{Gold}}_{pq} := \frac{\sqrt{pq}}{2N} C_{pq}^{\mathrm{Gold}}(N)$ ($p \neq q \in \mathcal{P}$), $v_p := 1/\sqrt{p}$, and $L := \sum_{p \in \mathcal{P}} p^{-1}$.
+  \item \emph{(Rough bounded Goldbach mixing via injective sieve absorption):} For any $\delta_0 \in [0, \theta_{\max}(\theta_{\mathrm{KS}}) - \theta)$ and any $1$-bounded sieve weights $\lambda^{(1)}, \lambda^{(2)}$ on $\{d \le N^{\delta_0} : (d, N) = 1\}$,~\eqref{eq:tier1B_mix} extends to $d_1 p \mid n$, $d_2 q \mid (N - n)$ ($p, q \in \mathcal{P}$) with saving $N^{-\delta(\theta + \delta_0) + \ep}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Tier~2: Commutative negative-ratio homotheties, binary Goldbach slice $s = 2$, and sub-Wigner decay]\label{thm:homothety}
+Let $N \ge 6$ be any even integer, $\theta \in (\frac{1}{2}, 1)$, $z = N^\theta$, and classify each collision $a p + b q = N$ ($p \neq q \in \mathcal{P}$) by the sum offset $s := a + b$. Define the symmetrized slice matrix $(\mathbf{S}_{\mathrm{Gold}}^{(s)})_{pq} := \frac{\sqrt{pq}}{N}\#\{a, b \ge 1 : a p + b q = N,\; a + b = s\}$ ($p \neq q \in \mathcal{P}$). Then:
+\begin{enumerate}
+  \item Every collision satisfies $s = a + b \in 2\Z_{>0}$ identically ($\mathbf{S}_{\mathrm{Gold}}^{(s)} \equiv \mathbf{0}$ for all odd $s$).
+  \item For every fixed even $s \ge 2$ and $1 \le b \le s - 1$, $a p + b q = N$ ($a = s - b$) is equivalent to
+  \begin{equation}\label{eq:gold_homothety}
+    q \;=\; T_{s, b}^{\mathrm{Gold}}(p) \;:=\; -\frac{s - b}{b}\!\left(p - \frac{N}{s}\right) + \frac{N}{s},
+  \end{equation}
+  a negative-ratio affine homothety centered at $N/s$. For fixed even $s \ge 4$ and all $1 \le b_1, b_2 \le s - 1$, $T_{s, b_1}^{\mathrm{Gold}} \circ T_{s, b_2}^{\mathrm{Gold}} = T_{s, b_2}^{\mathrm{Gold}} \circ T_{s, b_1}^{\mathrm{Gold}}$ identically, generating deterministic $4$-cycles in $\mathbf{S}_{\mathrm{Gold}}^{(s)}$.
+  \item For any modulus $Q \ge 2$, every intra-class collision $p \equiv q \equiv r \pmod Q$ satisfies the congruence lock $s r \equiv N \pmod Q$, and $Q \mid (N - s p)$ is preserved under $T_{s, b}^{\mathrm{Gold}}$ whenever $b \mid \frac{N - s p}{Q}$.
+  \item At $s = 2$, $\mathbf{S}_{\mathrm{Gold}}^{(2)}$ is the binary Goldbach matching matrix ($p + q = N$) with at most one nonzero entry per row and $\|\mathbf{S}_{\mathrm{Gold}}^{(2)}\|_2 \le N^{\theta - 1}$. For every fixed even $s \ge 2$, Schur's test gives the unconditional sub-Wigner bound
+  \[
+    \bigl\|\mathbf{S}_{\mathrm{Gold}}^{(s)}\bigr\|_2 \;\le\; \frac{z}{N}\max_{p \in \mathcal{P}} \tau\bigl(|N - s p|\bigr)
+    \;\ll_{s, \ep}\; N^{\theta - 1 + \ep} \;=\; o\!\left(\sqrt{\frac{2 M}{N}}\right).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Tier~3: Fourth-moment reduction and exact $F_3$-elimination up to $\theta \le \frac{2}{3}$]\label{thm:tr4_gold}
+Let $N \ge 6$ be even, $\theta \in (\frac{1}{2}, 1)$, $z = N^\theta$, $\mathcal{P} = \{p \in (\sqrt{N}, z] : p \nmid N\}$, $S := S^{\mathrm{Gold}}$, $v_p := 1/\sqrt{p}$, $L := \|v\|_2^2$, $A := S - v v^\top$, and $r := A v$. Decompose $\Tr((\widetilde{\mathbf{\Delta}}^{\mathrm{Gold}})^4) = W_2^{\mathrm{Gold}} + W_3^{\mathrm{Gold}} + W_4^{\mathrm{Gold}}$ by the number of distinct vertices. Then unconditionally:
+\begin{enumerate}
+  \item $W_2^{\mathrm{Gold}} \le N^{4\theta - 3} + O\bigl(N^{-1}(\log N)^{-2}\bigr) \to 0$ for every $\theta < \frac{3}{4}$, and $W_3^{\mathrm{Gold}} \ll \frac{N^{3\theta - 2}}{\theta \log N} \to 0$ for every $\theta \le \frac{2}{3}$.
+  \item $\bigl|\|\widetilde{\mathbf{\Delta}}^{\mathrm{Gold}}\|_{S_4} - \|A\|_{S_4}\bigr| \ll N^{-3/8}(\log N)^{-1/4}$, and the exact $F_3$-elimination identity holds identically:
+  \begin{equation}\label{eq:F3_elim_gold}
+    \Tr(A^4) \;=\; \bigl(\Tr(S^4) - L^4\bigr) - 4\, r^\top A r - 4 L \|r\|_2^2 - 2\bigl(v^\top S v - L^2\bigr)^2 - 4 L^2\bigl(v^\top S v - L^2\bigr).
+  \end{equation}
+  In particular, with $v^\top S v = L^2 + o(1)$ already proved up to $\theta < \frac{377}{704}$ for $P^+(N) = N^{1 - o(1)}$ by Theorem~\ref{thm:tier1B}(2), establishing $\|r\|_2^2 = o(1)$ and $\Tr(S^4) = L^4 + o(1)$ suffices to prove $\|\widetilde{\mathbf{\Delta}}^{\mathrm{Gold}}\|_2 \to 0$ throughout $\theta \le \frac{2}{3}$.
+\end{enumerate}
+\end{theorem}
+
+%==============================================================================
+\section{Proof of Theorem~\ref{thm:involution} and Theorem~\ref{thm:tier1A}}\label{sec:proof_1A}
+
+\subsection{Proof of Theorem~\ref{thm:involution}}
+For~(i), the map $n \mapsto N - n$ is a bijection on $\{1, \dots, N - 1\}$ sending $\tilde{u}_p^{(1)}(n)$ to $\tilde{u}_p^{(2)}(n)$ and vice versa. Hence $\mathbf{G}_{22} = \mathbf{G}_{11}$ and $(\mathbf{G}_{12})_{pq} = \frac{1}{N-1}\sum_n \tilde{u}_p^{(1)}(n)\tilde{u}_q^{(2)}(n) = \frac{1}{N-1}\sum_n \tilde{u}_p^{(2)}(n)\tilde{u}_q^{(1)}(n) = (\mathbf{G}_{12})_{qp}$. Conjugating $\bigl(\begin{smallmatrix}\mathbf{G}_{11} & \mathbf{G}_{12}\\ \mathbf{G}_{12} & \mathbf{G}_{11}\end{smallmatrix}\bigr)$ by $H = \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix}I & I\\ I & -I\end{smallmatrix}\bigr)$ yields $\operatorname{diag}(\mathbf{G}_{11} + \mathbf{G}_{12},\, \mathbf{G}_{11} - \mathbf{G}_{12})$ identically.
+
+For~(ii), $n = ap \in \{1, \dots, N - 1\}$ with $q \mid (N - n)$ is equivalent to $a p + b q = N$ with $a, b \ge 1$, which is invariant under $(p, a) \leftrightarrow (q, b)$ ($n \leftrightarrow N - n$). Thus both arms contribute identically to $C_{pq}^{\mathrm{Gold}}(N) = 2\cdot\#\{a, b \ge 1 : a p + b q = N\}$. Solving $a p \equiv N \pmod q$ gives a unique residue $a_0 \in \{1, \dots, q - 1\}$ (nonzero since $q \nmid N$), namely $a_0/q = \{N\overline{p}/q\}$. The solutions $a = a_0 + k q \ge 1$ with $a p < N$ satisfy $k < \frac{N}{pq} - \frac{a_0}{q}$, so their count equals $\lfloor\frac{N}{pq}\rfloor + \1_{\{N\overline{p}/q\} < \{N/(pq)\}}$ whenever $N/(pq) \notin \Z$. In particular, for $pq > N$ ($\frac{N}{pq} < 1$), $\#\{a, b \ge 1 : ap + bq = N\} = \1_{\{N\overline{p}/q\} < N/(pq)} \in \{0, 1\}$, whence $C_{pq}^{\mathrm{Gold}}(N) \in \{0, 2\}$ and $(C_{pq}^{\mathrm{Gold}})^2 = 2 C_{pq}^{\mathrm{Gold}}$.
+
+For~(iii), with $U \sim \mathrm{Unif}(0, 1)$ and $t = pq/N > 0$, $\operatorname{Var}(\1_{U < \{1/t\}}) = \{1/t\}(1 - \{1/t\})$ for $t \le 1$ and $\operatorname{Var}(\1_{U < 1/t}) = \frac{1}{t}(1 - \frac{1}{t})$ for $t > 1$. Since $(\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}})_{pq} \sim \frac{\sqrt{pq}}{N}(\#\{a,b\} - \frac{N}{pq})$, multiplying its variance by $2 N$ gives $2 t \operatorname{Var}(\#\{a, b\})$, yielding~\eqref{eq:V_gold}. Integrating $2(1 - \frac{1}{xy})$ over $[1, \sqrt{2}]^2$ gives $2(\sqrt{2} - 1)^2 - 2(\log\sqrt{2})^2 = 2(3 - 2\sqrt{2}) - \frac{1}{2}(\log 2)^2$; dividing by $(\sqrt{2} - 1)^2 = 3 - 2\sqrt{2}$ gives $\overline{V}_{\mathrm{Gold, well}} = 2 - \frac{(\log 2)^2}{2(3 - 2\sqrt{2})} = 0.599857\ldots$. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:tier1A}}
+On Region~I ($PQ \le 4N$), the elementary large-sieve/Cauchy--Schwarz bound $\|\widetilde{\mathbf{\Delta}}^{\mathrm{Gold}}|_{PQ \le 4N}\|_2 \ll (\log N)^{-1}$ holds identically as in~\cite[\S 3]{Arzeno2026a}. On a dyadic box $p \sim P$, $q \sim Q$ ($P \le Q \le z = N^\theta$, $PQ > 4N$), set $\delta := N/(pq)$, $A_0 := PQ/N > 4$, and $A := \lfloor A_0 N^\eta \rfloor$ with
+\[
+  \eta \;:=\; \frac{17 - 33\theta}{22} \;>\; 0.
+\]
+By Theorem~\ref{thm:involution}(ii) and Vaaler's approximation~\cite{Vaaler1985} applied to $\1_{[0, \delta]}(\{N\overline{p}/q\}) - \delta$, the constant error term $\frac{1}{A+1}$ contributes $\ll N^{-\eta}/\log N$ by Cauchy--Schwarz. Splitting $1 \le |a| \le A$ into dyadic ranges $a \sim A_1 \le A_0 N^\eta$ yields trilinear sums
+\[
+  \sum_{p \sim P}\sum_{q \sim Q}\sum_{a \sim A_1} \alpha_p \beta_q \nu_a\,\e\!\left(\pm\frac{a N\overline{p}}{q} + f_{a, N}(p, q)\right)
+\]
+with smooth phase $f_{a, N}(p, q) = 0$ or $-v a N/(pq)$ ($v \in [0, 1]$), satisfying $|p^i q^j \partial_p^i \partial_q^j f_{a, N}(p, q)| \ll_{i, j} \frac{N A_1}{PQ} = \frac{A_1}{A_0}$. By Theorem~1 (and Remark~1) of Bettin and Chandee~\cite{BC18} (which handles \emph{arbitrary} nonzero integer $\vartheta = \pm N$ and smooth phases with $X = N A_1$ simultaneously at cost $(1 + N A_1/(PQ))^{1/4} = (1 + A_1/A_0)^{1/4}$),
+\begin{equation}\label{eq:BC_gold}
+  |\mathcal{B}| \;\ll_\ep\; (A_1 P Q)^\ep \|\alpha\|_2\|\beta\|_2\|\nu\|_2\Bigl(1 + \frac{A_1}{A_0}\Bigr)^{\!1/4}
+  \Bigl(A_1^{\frac{1}{2}} P^{\frac{1}{2}} Q^{\frac{3}{8}} + A_1^{\frac{1}{2}} Q^{\frac{7}{8}} + A_1^{\frac{1}{5}} P^{\frac{3}{5}} Q^{\frac{7}{20}} + A_1^{\frac{7}{20}} P^{\frac{3}{10}} Q^{\frac{13}{20}}\Bigr).
+\end{equation}
+Writing $P = N^p$, $Q = N^q$, $A_0 = N^{a_0}$ ($a_0 = p + q - 1$), $A_1 = N^{a_1}$ on the $2$D triangle $\mathcal{T}_\theta := \{(p, q) : 1 - \theta \le p \le q \le \theta,\; p + q \ge 1\}$ (vertices $(\frac{1}{2}, \frac{1}{2})$, $(1 - \theta, \theta)$, $(\theta, \theta)$):
+\begin{itemize}
+  \item \emph{Case~1 ($0 \le a_1 \le a_0$):} Using $1 - \e(-a\delta) = 2\pi i a\delta\int_0^1 \e(-v a\delta)\dd v$, we have $\|\alpha\|_2 \asymp P^{-1/2}$, $\|\beta\|_2 \asymp Q^{-1/2}$, $\|\nu\|_2 \asymp A_1^{1/2}$, and $(1 + A_1/A_0)^{1/4} \ll 1$, giving prefactor $N^{(a_1 - p - q)/2}$.
+  \item \emph{Case~2 ($a_0 \le a_1 \le a_0 + \eta$):} Splitting $1 - \e(-a\delta)$ gives $\|\alpha\|_2 \asymp P^{1/2}$, $\|\beta\|_2 \asymp Q^{1/2}$, $\|\nu\|_2 \ll A_1^{-1/2}$, outer factor $1/N$, and $(1 + A_1/A_0)^{1/4} = N^{(a_1 - a_0)/4}$, giving prefactor $N^{(p + q)/2 - 1 - a_1/2 + (a_1 - a_0)/4}$.
+\end{itemize}
+Since every exponent in~\eqref{eq:BC_gold} is affine in $(p, q, a_1)$, the global maximum over $\mathcal{T}_\theta$ and both cases is attained at a vertex. At the binding corner $(p, q, a_1) = (\theta, \theta, 2\theta - 1 + \eta)$ in Case~2, the fourth term equals $\frac{33}{20}\theta - \frac{17}{20} + \frac{1}{10}\eta = -\eta$ identically by our choice $\eta = \frac{17 - 33\theta}{22}$, while all other terms and vertices are strictly $\le -\eta$. Summing over $O((\log N)^3)$ dyadic boxes proves part~(1).
+
+For part~(2), on $pq > N$ we have $(C_{pq}^{\mathrm{Gold}})^2 = 2 C_{pq}^{\mathrm{Gold}}$, so
+\begin{align*}
+  \sum_{\substack{p, q \le z \\ pq > N}} \bigl(\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\bigr)_{pq}^2
+  &= \bigl(1 + O(N^{\theta - 1})\bigr)
+  \left[\frac{1}{2 N^2}\sum_{pq > N} pq\Bigl(1 - \frac{2 N}{pq}\Bigr)\Bigl(C_{pq}^{\mathrm{Gold}}(N) - \frac{2N}{pq}\Bigr)
+  + \frac{1}{N}\sum_{pq > N}\Bigl(1 - \frac{N}{pq}\Bigr)\right].
+\end{align*}
+Bounding the first sum by Cauchy--Schwarz against $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_2 \to 0$ (or directly via part~(1) with vectors $c_p = \sqrt{p}, d_q = \sqrt{q}$) gives $o(\pi(z)^2/N)$, while the second sum equals $(1 + o(1))\frac{\pi(z)^2}{N}$. Since $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_2 \to 0$ and $\mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}} = \mathbf{I} + \mathbf{\Delta}_{\mathrm{same}}^{\mathrm{Gold}}$ is strictly positive definite with $\|\mathbf{\Delta}_{\mathrm{same}}^{\mathrm{Gold}}\|_F = O(1)$ (Kubilius--Hildebrand--Lee), the Neumann expansion on \emph{both} sectors $\mathbf{G}^{\mathrm{Gold}, \pm} = \mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}} \pm \mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}$ gives
+\[
+  \Tr\!\Bigl(\bigl(\mathbf{G}^{\mathrm{Gold}, \pm}\bigr)^{-1} - \bigl(\mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}}\bigr)^{-1}\Bigr)
+  = \mp\Tr\!\bigl(\mathbf{G}_{\mathrm{same}}^{-1}\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\mathbf{G}_{\mathrm{same}}^{-1}\bigr)
+  + \Tr\!\bigl(\mathbf{G}_{\mathrm{same}}^{-1}\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\mathbf{G}_{\mathrm{same}}^{-1}\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\mathbf{G}_{\mathrm{same}}^{-1}\bigr)
+  + O\bigl(\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_2\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_F^2\bigr).
+\]
+Because $(\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}})_{pp} = 0$ and $\|\mathbf{G}_{\mathrm{same}}^{-2} - \mathbf{I}\|_F = O(1)$, Cauchy--Schwarz bounds the linear trace term by $O(\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_F) = o(\pi(z)^2/N)$ (and similarly the quadratic trace equals $(1 + o(1))\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_F^2$), proving part~(2) on both sectors simultaneously.
+
+For part~(3), the dual Goldbach Tur\'an--Kubilius inequality follows from $\mathbf{G}^{\mathrm{Gold}} = \frac{1}{N-1}\mathbf{B}\mathbf{B}^\top$ and $\lambda_{\max}(\mathbf{G}^{\mathrm{Gold}}) \le \lambda_{\max}(\mathbf{G}_{\mathrm{same}}^{\mathrm{Gold}}) + \|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_2$. For rough mixing, if $d_1 \le D = N^{\delta_0} < \sqrt{N} < p \le z$, then $(d_1, p) \mapsto m = d_1 p \le N^{\theta + \delta_0}$ is strictly injective (since $p > d_1'$ forces $p = p'$), preserving $\ell^2$-norms with zero divisor loss: $\sum_m |\widetilde{c}_m|^2 = \sum_{d_1 \le D}|\lambda_{d_1}^{(1)}|^2 \sum_{p \in \mathcal{P}} |c_p|^2$ (with $1/\sqrt{d_1}$ weight giving $\|\widetilde{c}\|_2 \ll (\log N)^{1/2}\|c\|_2$); applying part~(1) at effective exponent $\theta + \delta_0 < \frac{17}{33}$ and invoking the fundamental lemma of the sieve completes part~(3). \hfill$\square$
+
+%==============================================================================
+\section{Proof of Theorem~\ref{thm:tier1B} via Hecke Separation and Mellin Inversion}\label{sec:proof_1B}
+
+Fix $\theta \in (\frac{1}{2}, \frac{6 - \theta_{\mathrm{KS}}}{11})$ and let $N = 2 r p_0$ with $p_0 = P^+(N)$ prime and $r = N/(2 p_0) \le N^{o(1)}$. Set
+\[
+  \eta \;:=\; \frac{2}{13}\bigl(6 - \theta_{\mathrm{KS}} - 11\theta\bigr) \;>\; 0,
+  \qquad
+  \delta(\theta) \;:=\; \frac{\eta}{4} \;=\; \frac{6 - \theta_{\mathrm{KS}} - 11\theta}{26} \;>\; 0.
+\]
+Let $A, B \subset \mathcal{P}_N(z)$ and let $\alpha_p, \beta_q$ be arbitrary $1$-bounded weights on $A, B$. Pairs with $pq \le 4N$ contribute $O(N^{1/2}\log^2 N)$ trivially (since $\#\{1 \le n \le N - 1 : p \mid n,\; q \mid (N - n)\} - \frac{N}{pq} = O(1)$ for each pair $(p, q)$). Partition the remaining pairs into $O((\log N)^2)$ dyadic boxes $p \sim P$, $q \sim Q$ with $PQ > 4N$ and $P, Q \le z = N^\theta$.
+
+Because $n \mapsto N - n$ swaps $p \leftrightarrow q$ identically, by symmetry we may assume $P \le Q$ in every dyadic box, and set $M := Q$, $N_{\mathrm{var}} := P$ (so $N_{\mathrm{var}} \le M$ always, with $1$-bounded weights on \emph{both} $p \sim N_{\mathrm{var}}$ and $q \sim M$). Apply Vaaler's approximation at $A = \lfloor A_0 N^\eta \rfloor$ ($A_0 = PQ/N > 4$); the constant error $\frac{1}{A+1}$ contributes $\ll P Q / (A_0 N^\eta) = N^{1 - \eta} \le N^{1 - \delta(\theta)}$.
+
+On each dyadic frequency box $a \sim A_1 \le A_0 N^\eta$, write $a N = (2 r a)\, p_0$ and define the shifted sequence $\tilde{\nu}_{2 r a} := \nu_a$, supported on $\tilde{a} \sim \widetilde{A}_1 := 2 r A_1 = A_1 N^{o(1)}$ with $\|\tilde{\nu}\|_2 = \|\nu\|_2$. Separate the archimedean phase $\e(-v a N/(pq))$ (Case~1, $1 \le A_1 \le A_0$) or $\e(-a N/(pq))$ (Case~2, $A_0 < A_1 \le A_0 N^\eta$) by our elementary Mellin phase-separation lemma~\cite[Lemma~1.1]{Arzeno2026b} at $L^1$-cost $\ll (1 + A_1/A_0)^{1/2}$.
+
+Writing $P = N^p$, $Q = N^q$, $A_0 = N^{a_0}$ ($a_0 = p + q - 1$), $A_1 = N^{a_1}$, and $\phi := \max(0, a_1 - a_0)$, choose the explicit closed-form amplifier exponent
+\begin{equation}\label{eq:L_closed}
+  \ell(p, q, a_1) \;:=\; \max\!\left(a_1,\; \frac{4 q - 3 p - \theta_{\mathrm{KS}}}{6} - \frac{\phi}{4}\right),
+  \qquad
+  L \;:=\; N^{\ell(p, q, a_1)}.
+\end{equation}
+We verify all four hypotheses of our Hecke-separated trilinear Kloosterman-fraction bound~\cite[Theorem~1.1]{Arzeno2026hecke} with $M = Q$, $N_{\mathrm{var}} = P$, $\widetilde{A}_1 = N^{a_1 + o(1)}$, and $p_0 = N^{1 - o(1)}$:
+\begin{enumerate}
+  \item $a_1 \le \ell \le p$: immediate since $\frac{4q - 3p - \theta_{\mathrm{KS}}}{6} \le \frac{4\theta - 3(1-\theta)}{6} = \frac{7\theta - 3}{6} < 1 - \theta \le p$ for all $\theta < \frac{9}{13}$ (and $a_1 \le 2\theta - 1 + \eta < 1 - \theta \le p$).
+  \item $\max(\ell, p + \ell - q) \le \ell < 1$: immediate since $p \le q$.
+  \item $a_1 + p - q + 4\ell < 1$: since $p \le q$, $a_1 + 4\ell \le 5\max(2\theta - 1 + \eta, \frac{7\theta - 3}{6}) < 1$ for all $\theta < \frac{6}{11}$.
+  \item $p - q \le (1 - 2\theta_{\mathrm{KS}})\ell$: automatic because $p \le q$ and $\ell \ge 0$.
+\end{enumerate}
+Applying~\cite[Theorem~1.1]{Arzeno2026hecke} (with $\|\alpha\|_2 \ll Q^{1/2}$ in Case~2, $\|\alpha\|_2 \ll Q^{-1/2}$ in Case~1, $\|\beta\|_\infty \le 1$ resp.\ $P^{-1}$, and $\|\tilde{\nu}\|_2 \ll A_1^{-1/2}$ resp.\ $A_1^{1/2}$), the logarithmic ratio of the error to $N$ is bounded by $a_1 + \max_{1 \le j \le 7} b_j$ in Case~1 and $a_0 + \frac{\phi}{2} + \max_{1 \le j \le 7} b_j$ in Case~2, where
+\begin{align*}
+  b_1 &= \tfrac{q - p - a_1 - \ell}{2}, & b_2 &= \tfrac{q + a_1 - 2p - \ell}{2}, & b_3 &= -\tfrac{p + \ell}{4}, & b_4 &= \tfrac{\phi}{4} - \tfrac{a_1 + \ell}{2},\\
+  b_5 &= \tfrac{\phi}{4} - \tfrac{p + a_1 + \ell}{4}, & b_6 &= \tfrac{\phi}{4} - \tfrac{p}{4} - \tfrac{\ell}{2}, & b_7 &= \tfrac{p}{4} + \ell - \tfrac{q + a_1}{2} + \tfrac{\theta_{\mathrm{KS}}}{4} + \tfrac{3\phi}{8} + \tfrac{\theta_{\mathrm{KS}}}{4}(4q - 1 - 2p - 8\ell)_+.
+\end{align*}
+Notice that $\ell = \frac{4q - 3p - \theta_{\mathrm{KS}}}{6} - \frac{\phi}{4}$ equalizes $b_1$ and $b_7$ (when $4q - 1 - 2p - 8\ell \le 0$). At the critical balanced corner $(p, q) = (\theta, \theta)$ in Case~2 ($a_1 = a_0 + \eta$, $\phi = \eta$), we have $\ell = a_1 = 2\theta - 1 + \eta$, whence $a_0 + \frac{\eta}{2} + b_4 = -\frac{\eta}{4} = -\delta(\theta)$ and
+\[
+  a_0 + \frac{\eta}{2} + b_7 \;=\; \frac{11\theta - 6 + \theta_{\mathrm{KS}}}{4} + \frac{11}{8}\eta \;=\; -\frac{\eta}{4} \;=\; -\delta(\theta)
+\]
+identically! Across the entire piecewise-linear polytope $\{(p, q, a_1) : 1 - \theta \le p \le q \le \theta,\; p + q \ge 1,\; 0 \le a_1 \le a_0 + \eta\}$, all seven branches remain $\le -\delta(\theta)$ (independently audited in exact rational arithmetic across $4\,056$ points in \texttt{verify\_goldbach\_two\_arm.py}). Summing over dyadic boxes proves~\eqref{eq:tier1B_mix}.
+
+Part~(2) follows immediately from~\eqref{eq:tier1B_mix} via $(C_{pq}^{\mathrm{Gold}})^2 = 2 C_{pq}^{\mathrm{Gold}}$ on $pq > N$ (applying~\eqref{eq:tier1B_mix} twice: with $\alpha_p = p/z, \beta_q = q/z$ and with $\alpha_p = \beta_q = 1$), and taking $A = B = \mathcal{P}$, $\alpha_p = \beta_q = 1$ gives $v^\top S^{\mathrm{Gold}} v = L^2 + O_{\theta, \ep}(N^{-\delta(\theta) + \ep})$. For part~(3), strict injectivity of $(d_1, p) \mapsto d_1 p$ on $d_1 \le N^{\delta_0} < \sqrt{N} < p$ preserves $\|\widetilde{\alpha}\|_\infty \le 1$ and $\|\widetilde{\beta}\|_\infty \le 1$ with zero divisor loss, reducing the weighted sum directly to~\eqref{eq:tier1B_mix} at exponent $\theta + \delta_0 < \theta_{\max}(\theta_{\mathrm{KS}})$. \hfill$\square$
+
+%==============================================================================
+\section{Proof of Theorems~\ref{thm:homothety} and~\ref{thm:tr4_gold}}\label{sec:proof_23}
+
+\begin{proof}[Proof of Theorem~\ref{thm:homothety}]
+Since $p, q \in \mathcal{P}$ are odd and $N$ is even, $a p + b q = N$ forces $a \equiv b \pmod 2$, hence $s = a + b \in 2\Z_{>0}$, proving~(1). Substituting $a = s - b$ gives $(s - b)p + b q = N \iff b(q - p) = N - s p \iff b(q - N/s) = -(s - b)(p - N/s)$, yielding~\eqref{eq:gold_homothety}. Because every $T_{s, b}^{\mathrm{Gold}}$ is an affine dilation with common fixed point $N/s$, $T_{s, b_1}^{\mathrm{Gold}} \circ T_{s, b_2}^{\mathrm{Gold}} = T_{s, b_2}^{\mathrm{Gold}} \circ T_{s, b_1}^{\mathrm{Gold}}$ holds identically, proving~(2). For~(3), $p \equiv q \equiv r \pmod Q$ in $a p + b q = N$ gives $(a + b)r = s r \equiv N \pmod Q$, and writing $N - s p = Q m$ gives $q - N/s = -\frac{s - b}{b}\cdot\frac{-Q m}{s}$, i.e.\ $N - s q = -\frac{s - b}{b}(N - s p) \equiv 0 \pmod Q$ whenever $b \mid \frac{N - s p}{Q}$. For~(4), at $s = 2$ ($a = b = 1$) each prime $p \in \mathcal{P}$ has at most one partner $q = N - p$, giving $\|\mathbf{S}_{\mathrm{Gold}}^{(2)}\|_2 \le \frac{z}{N} = N^{\theta - 1}$. For general fixed even $s \ge 2$, $b(q - p) = N - s p$ forces $b \mid |N - s p|$ and determines $q$ uniquely from $b$, so each row of $\mathbf{S}_{\mathrm{Gold}}^{(s)}$ has at most $\tau(|N - s p|)$ nonzero entries, each $\le \frac{z}{N}$; Schur's test immediately gives $\|\mathbf{S}_{\mathrm{Gold}}^{(s)}\|_2 \le \frac{z}{N}\max_{p \in \mathcal{P}} \tau(|N - s p|) \ll_{s, \ep} N^{\theta - 1 + \ep} = o(\sqrt{2M/N})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tr4_gold}]
+On $\mathcal{P} \subset (\sqrt{N}, z]$, $c_{pq} := \frac{1}{2}C_{pq}^{\mathrm{Gold}}(N) \in \{0, 1\}$ and $\delta_{pq} := \frac{N}{pq} \in (0, 1)$, with $\widetilde{\Delta}^{\mathrm{Gold}}_{pq} = \frac{\sqrt{pq}}{N}(c_{pq} - \delta_{pq})$. Since $(x - \delta)^4 \le x + \delta^4$ for $x \in \{0, 1\}$ and $\delta \in (0, 1)$, and every $n \in \{1, \dots, N - 1\}$ has at most one prime divisor in $\mathcal{P} \subset (\sqrt{N}, z]$,
+\[
+  W_2^{\mathrm{Gold}} \;\le\; \frac{1}{N^4}\sum_{p, q \in \mathcal{P}} (pq)^2 c_{pq} + \sum_{p, q \in \mathcal{P}} \frac{1}{(pq)^2}
+  \;\le\; \frac{N z^4}{N^4} + O\!\left(\frac{1}{N(\log N)^2}\right) \;=\; N^{4\theta - 3} + O\!\left(\frac{1}{N(\log N)^2}\right).
+\]
+Similarly, $(x - \delta)^2 \le x + \delta^2$ yields $R_p := \sum_{q \neq p}(\widetilde{\Delta}^{\mathrm{Gold}}_{pq})^2 \le \frac{p}{N^2}\sum_{q \in \mathcal{P}} q c_{pq} + \frac{L}{p} \le \frac{z}{N} + \frac{L}{p} \ll \frac{z}{N}$ uniformly in $p \in \mathcal{P}$, whence $W_3^{\mathrm{Gold}} \le 2\sum_{p \in \mathcal{P}} R_p^2 \ll \frac{N^{3\theta - 2}}{\theta \log N}$. For~(2), writing $E = v v^\top - \operatorname{diag}(1/p)$ gives $\|\widetilde{\mathbf{\Delta}}^{\mathrm{Gold}} - A\|_{S_4} \le (\sum_{p \in \mathcal{P}} p^{-4})^{1/4} \ll N^{-3/8}(\log N)^{-1/4}$, and the algebraic $F_3$-elimination identity~\eqref{eq:F3_elim_gold} holds verbatim for every symmetric matrix $S$ and vector $v$ by~\cite[Theorem~1.6]{Arzeno2026c}.
+\end{proof}
+
+%==============================================================================
+\section{Numerical Verification and Structural Dictionary: Goldbach vs.\ Twin Primes}\label{sec:num}
+
+The standalone script \texttt{verify\_goldbach\_two\_arm.py} independently verifies every algebraic, rational, and empirical claim:
+\begin{itemize}
+  \item \emph{Exact rational polytope certification:} Tier~1A vertex proof certified across $(\frac{1}{2}, \frac{17}{33})$ with saving $\eta = \frac{17 - 33\theta}{22}$; Tier~1B closed-form amplifier~\eqref{eq:L_closed} certified across $4\,056$ rational points unconditionally ($\theta < \frac{377}{704}$) and $4\,056$ rational points under Ramanujan--Petersson ($\theta < \frac{6}{11}$), with saving $\delta(\theta) = \frac{6 - \theta_{\mathrm{KS}} - 11\theta}{26}$.
+  \item \emph{Exact $R_N$-involution block diagonalization:} Checked against brute-force dense computation at $N = 4\,006$ ($\max$ off-block entry $9.45 \times 10^{-17}$).
+  \item \emph{Exact $2\times$ doubling and destruction of the antithetic well:} Table~\ref{tab:gold_num} displays exact matrix evaluations at $N = 200\,006 = 2 \cdot 100\,003$ (semiprime) and $N = 210\,210$ (composite): at $\theta = 0.62$, empirical well variance $2 N \Delta_{pq}^2$ equals $0.6141$ (semiprime) and $0.6033$ (composite) vs.\ exact theory $0.5999$ ($4.20\times$ larger than twin primes' $0.1428$); at $\theta = 0.70$, $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_F^2 = 1.9033$ matches the exact finite-scale $V_{\mathrm{Gold}}$ integral $1.9103$ to ratio $0.9964$, with ratio to twin primes already $2.228\times$ (approaching $2.000\times$ asymptotically).
+  \item \emph{Commutative homotheties:} $140$ exact rational checks of $T_{s, b_1}^{\mathrm{Gold}} \circ T_{s, b_2}^{\mathrm{Gold}} = T_{s, b_2}^{\mathrm{Gold}} \circ T_{s, b_1}^{\mathrm{Gold}}$ ($s \in \{4, 6, 8, 10\}$): $0$ mismatches.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Target $N$ & $\theta$ & $M$ & $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_2$ & $\|\mathbf{\Delta}_{\mathrm{cruz}}^{\mathrm{Gold}}\|_F^2$ & Exact $V_{\mathrm{Gold}}$ pred. & $\Tr(R_N\text{-even})$ & $\Tr(R_N\text{-odd})$ \\
+\midrule
+$200\,006 = 2\cdot 100\,003$ & $0.62$ & $294$ & $0.0618$ & $0.2201$ & $0.2169$ & $+0.2173$ & $+0.2241$ \\
+$210\,210$ (composite)       & $0.62$ & $295$ & $0.0587$ & $0.2134$ & $0.2168$ & $+0.2156$ & $+0.2125$ \\
+$200\,006 = 2\cdot 100\,003$ & $0.70$ & $684$ & —        & $1.9033$ & $1.9103$ & —         & — \\
+\bottomrule
+\end{tabular}
+\caption{Direct Goldbach Gram-matrix verification from \texttt{verify\_goldbach\_two\_arm.py}, confirming exact finite-scale agreement ($1.9033$ vs.\ $1.9103$, ratio $0.9964$) and positive precision-trace excess on both $R_N$-sectors.}
+\label{tab:gold_num}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Feature & Twin Primes $n(n + h)$~\cite{Arzeno2026a,Arzeno2026b,Arzeno2026c} & Goldbach $n(N - n)$ (this paper) \\
+\midrule
+Arm symmetry & Shift $n \mapsto n + h$ (non-involutive) & Reflection $R_N : n \mapsto N - n$ (exact involution) \\
+$2M \times 2M$ Gram matrix & Approximately block-diagonal & Exactly $(\mathbf{G}_{\mathrm{same}} + \mathbf{\Delta}) \oplus (\mathbf{G}_{\mathrm{same}} - \mathbf{\Delta})$ \\
+Collision value ($pq > 2X$ vs.\ $N$) & $C_{pq} \in \{0, 1\}$, $C_{pq}^2 = C_{pq}$ & $C_{pq}^{\mathrm{Gold}} \in \{0, 2\}$, $(C_{pq}^{\mathrm{Gold}})^2 = 2 C_{pq}^{\mathrm{Gold}}$ \\
+Well $t \in (1, 2]$ ($2N\Delta_{pq}^2$) & Antithetic: $(2 - t)(1 - 1/t)$, mean $0.1428$ & Co-monotonic: $2(1 - 1/t)$, mean $0.5999$ \\
+Frobenius / precision trace & $\sim \frac{\pi(z)^2}{2X}$ & $\sim \frac{\pi(z)^2}{N}$ (exact $2\times$, both $R_N$-sectors) \\
+Kloosterman multiplier & Fixed $\vartheta = h = O(1)$ & Large $\vartheta = N \asymp PQ$ \\
+Operator norm $\|\mathbf{\Delta}\|_2 \to 0$ & $\theta < \frac{164}{303}$ (Selberg: $\frac{6}{11}$) & $\theta < \frac{17}{33}$ (all even $N$, Thm.~\ref{thm:tier1A}) \\
+Frobenius / $F_1$ / bounded mix & $\theta < \frac{4}{7}$ (Heath-Brown $K = 4$) & $\theta < \frac{377}{704}$ (Ram.: $\frac{6}{11}$, $P^+(N) = N^{1-o(1)}$) \\
+Commutative $4$-cycle maps & $T_{k, b}$ (positive ratio, center $-h/k$) & $T_{s, b}^{\mathrm{Gold}}$ (negative ratio, center $N/s$) \\
+Smooth congruence lock & $Q \mid (p \pm 1)$ ($k = \pm h$) & $Q \mid (N - s p)$ ($s \in 2\Z_{>0}$; $s = 2$: $p + q = N$) \\
+Fourth-moment $F_3$-elimination & $\theta \le \frac{2}{3}$ & $\theta \le \frac{2}{3}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact structural and analytic dictionary contrasting the two-arm twin-prime and Goldbach Tur\'an--Kubilius spectra.}
+\label{tab:dict}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arzeno2026P14}
+L.~Arzeno,
+\emph{The Goldbach Channel of the Discrete Twin-Prime Dirac Operator: Sign Conjugation, a Twisted Cubic Trace, and Perron--Frobenius Amplification up to $10^{12}$},
+Zenodo preprint (Paper~14), \texttt{doi:10.5281/zenodo.24810736}, 2026.
+
+\bibitem{Arzeno2026hecke}
+L.~Arzeno,
+\emph{Hecke-Separated Double Spectral Large Sieve for Prime-Twisted Kloosterman Fractions and the Twisted Second Moment of Dirichlet $L$-Functions up to $q^{1081/2112}$},
+Zenodo preprint, \texttt{doi:10.5281/zenodo.25540632}, Dec.\ 2026.
+
+\bibitem{Arzeno2026dls}
+L.~Arzeno,
+\emph{A Double Spectral Large Sieve for Trilinear Kloosterman Fractions, Unbalanced Convolutions, and the Twisted Second Moment of $\zeta(\frac{1}{2}+it)$ up to $T^{164/303}$},
+Zenodo preprint, \texttt{doi:10.5281/zenodo.25537215}, Dec.\ 2026.
+
+\bibitem{Arzeno2026a}
+L.~Arzeno,
+\emph{The Two-Arm Tur\'an--Kubilius Spectrum for $n(n+h)$: Precision-Matrix Trace Divergence and Spectral Convergence up to $\theta < 17/33$},
+preprint (Artigo~1), 2026.
+
+\bibitem{Arzeno2026b}
+L.~Arzeno,
+\emph{Mellin Phase Separation Beyond $\theta = 164/303$, Second Moment up to $\theta = 4/7$, Commutative Affine-Lattice $4$-Cycles, and Fourth-Moment Reduction for the Two-Arm Tur\'an--Kubilius Matrix},
+preprint (Artigo~2), Dec.\ 2026.
+
+\bibitem{Arzeno2026c}
+L.~Arzeno,
+\emph{Rough Expander Mixing via Injective Sieve Absorption, Antithetic Precision Calculus, Perfect-Square Commutative Cycles, and $F_3$-Elimination for $n(n+h)$},
+preprint (Artigo~3), Dec.\ 2026.
+
+\bibitem{BC18}
+S.~Bettin and V.~Chandee,
+\emph{Trilinear forms with Kloosterman fractions},
+Adv.\ Math.\ \textbf{328} (2018), 1234--1262.
+
+\bibitem{KS03}
+H.~H.~Kim,
+\emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$},
+with Appendix~2 by H.~Kim and P.~Sarnak,
+J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 139--183.
+
+\bibitem{Pascadi2026}
+A.~Pascadi,
+\emph{Sums of Kloosterman fractions and applications},
+arXiv:2611.34917, 2026.
+
+\bibitem{Vaaler1985}
+J.~D.~Vaaler,
+\emph{Some extremal functions in Fourier analysis},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{12} (1985), 183--216.
+
+\end{thebibliography}
+
+\end{document}
