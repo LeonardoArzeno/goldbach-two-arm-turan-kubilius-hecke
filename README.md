@@ -1,10 +1,10 @@
-# The Two-Arm Goldbach Turán–Kubilius Spectrum: Exact R_N-Involution Doubling, Destruction of the Antithetic Well, Operator Convergence for All Even N up to 17/33, and Hecke-Separated Mixing Beyond 377/704
+# The Two-Arm Goldbach Turán–Kubilius Spectrum: Exact R_N-Involution Doubling, Destruction of the Antithetic Well, Operator Convergence for All Even N up to 17/33, and Hecke-Separated Mixing up to 377/704
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Date:** December 25, 2026 (`v1.0.0`)  
+**Date:** December 26, 2026 (`v1.0.1`)  
 **MSC 2020:** `Primary 11N37, 11P32; Secondary 11L05, 11F72, 11K65, 15B52`    
 **Repository:** https://github.com/LeonardoArzeno/goldbach-two-arm-turan-kubilius-hecke  
-**Zenodo DOI:** [10.5281/zenodo.25643599](https://doi.org/10.5281/zenodo.25643599) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643599.svg)](https://doi.org/10.5281/zenodo.25643599)
+**Zenodo DOI:** [10.5281/zenodo.25663572](https://doi.org/10.5281/zenodo.25663572) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25663572.svg)](https://doi.org/10.5281/zenodo.25663572)
 
 ## Overview
 
@@ -14,12 +14,12 @@ Develops the two-arm Turán–Kubilius spectral theory for the Goldbach additive
 
 Theorems 1.1, 1.2 (all even N up to 17/33), 1.4, and 1.5 are 100% self-contained on published results (Bettin–Chandee 2018, Vaaler 1985, Kubilius–Hildebrand–Lee). Theorem 1.3 (377/704 for P^+(N) = N^{1-o(1)}) builds on our companion Hecke-separated double spectral large sieve preprint doi:10.5281/zenodo.25540632.
 
-## Repository Contents & MD5 Checksums
+## Repository Contents & MD5 Checksums (`v1.0.1`)
 
 | File | Size (bytes) | MD5 |
 |---|---:|---|
-| `paper/Artigo6_Goldbach_TwoArm_TuranKubilius_Hecke_Spectrum.pdf` | 572,772 | `7FB56A1BF1EBEDA99628F5BB6D26EE3B` |
-| `paper/Artigo6_Goldbach_TwoArm_TuranKubilius_Hecke_Spectrum.tex` | 47,395 | `CE063824FDFDDC6F1644FDE9E23B1823` |
+| `paper/Artigo6_Goldbach_TwoArm_TuranKubilius_Hecke_Spectrum.pdf` | 572,565 | `C16934AFF298DE13906BE2F5E3089CB2` |
+| `paper/Artigo6_Goldbach_TwoArm_TuranKubilius_Hecke_Spectrum.tex` | 47,392 | `44FF8076A0B3A077556FEEE1D725D34A` |
 | `scripts/verify_goldbach_two_arm.py` | 16,574 | `8EB75BEAB9BEB141199625896977245F` |
 
 ## Reproducing Verification & PDF
@@ -29,6 +29,10 @@ python scripts/verify_goldbach_two_arm.py
 pdflatex -interaction=nonstopmode paper/Artigo6_Goldbach_TwoArm_TuranKubilius_Hecke_Spectrum.tex
 pdflatex -interaction=nonstopmode paper/Artigo6_Goldbach_TwoArm_TuranKubilius_Hecke_Spectrum.tex
 ```
+
+## Changelog (`v1.0.1`)
+
+- Corrected manuscript, PDF metadata, and Zenodo title wording from `Beyond 377/704` to `up to 377/704` to match the proved unconditional range $\theta < 377/704$ (Theorem 1.3), and updated the companion Artigo 2 citation title.
 
 ## License
 
