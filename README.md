@@ -3,7 +3,8 @@
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Date:** December 25, 2026 (`v1.0.0`)  
 **MSC 2020:** `Primary 11N37, 11P32; Secondary 11L05, 11F72, 11K65, 15B52`  
-**Repository:** https://github.com/LeonardoArzeno/goldbach-two-arm-turan-kubilius-hecke
+**Repository:** https://github.com/LeonardoArzeno/goldbach-two-arm-turan-kubilius-hecke  
+**Zenodo DOI:** [10.5281/zenodo.25643599](https://doi.org/10.5281/zenodo.25643599) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643599.svg)](https://doi.org/10.5281/zenodo.25643599)
 
 ## Overview
 
